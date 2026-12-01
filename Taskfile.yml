@@ -26,6 +26,7 @@ tasks:
       - task: audit:enstow
       - task: audit:proxmox-mcp-rs
       - task: audit:mdfm
+      - task: audit:relwatch
 
   audit:cook-docs:
     desc: Audit cook-docs manifest
@@ -57,3 +58,8 @@ tasks:
     desc: Audit mdfm manifest
     cmds:
       - jq empty bucket/mdfm.json
+
+  audit:relwatch:
+    desc: Audit relwatch manifest
+    cmds:
+      - jq empty bucket/relwatch.json

@@ -28,6 +28,7 @@ scoop install <appname>
 - `enstow`: 📦 Secret-aware dotfile manager combining stow symlinking with sops and age decryption in Rust 🦀
 - `mdfm`: 📄 jq for Markdown frontmatter: query, mutate, delete, and validate YAML and TOML frontmatter without modifying the Markdown body 🔧
 - `proxmox-mcp-rs`: 🦀 A rust implementation of a proxmox MCP server. 🤖
+- `relwatch`: 🔭 Declarative, concurrent Rust CLI for tracking installed vs upstream release versions 📦
 - `tfa`: 🔐 Fast, lightweight, and secure command-line Two-Factor Authentication (2FA/TOTP/HOTP) generator and manager in Rust 🦀
 
 ## 🛠️ Development
