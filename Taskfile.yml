@@ -27,6 +27,7 @@ tasks:
       - task: audit:proxmox-mcp-rs
       - task: audit:mdfm
       - task: audit:relwatch
+      - task: audit:qbittorrent-mcp-rs
 
   audit:cook-docs:
     desc: Audit cook-docs manifest
@@ -63,3 +64,8 @@ tasks:
     desc: Audit relwatch manifest
     cmds:
       - jq empty bucket/relwatch.json
+
+  audit:qbittorrent-mcp-rs:
+    desc: Audit qbittorrent-mcp-rs manifest
+    cmds:
+      - jq empty bucket/qbittorrent-mcp-rs.json
