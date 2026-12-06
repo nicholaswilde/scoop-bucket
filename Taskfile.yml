@@ -28,6 +28,7 @@ tasks:
       - task: audit:mdfm
       - task: audit:relwatch
       - task: audit:qbittorrent-mcp-rs
+      - task: audit:pvectl
 
   audit:cook-docs:
     desc: Audit cook-docs manifest
@@ -69,3 +70,8 @@ tasks:
     desc: Audit qbittorrent-mcp-rs manifest
     cmds:
       - jq empty bucket/qbittorrent-mcp-rs.json
+
+  audit:pvectl:
+    desc: Audit pvectl manifest
+    cmds:
+      - jq empty bucket/pvectl.json
