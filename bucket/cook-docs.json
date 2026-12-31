@@ -1,21 +1,21 @@
 {
-    "version": "0.10.2",
+    "version": "0.10.3",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nicholaswilde/cook-docs/releases/download/v0.10.2/cook-docs_0.10.2_Windows_x86_64.zip",
-            "extract_dir": "cook-docs_0.10.2_Windows_x86_64",
+            "url": "https://github.com/nicholaswilde/cook-docs/releases/download/v0.10.3/cook-docs_0.10.3_Windows_x86_64.zip",
+            "extract_dir": "cook-docs_0.10.3_Windows_x86_64",
             "bin": [
                 "cook-docs.exe"
             ],
-            "hash": "d94238628a91d91a8f02b9adf897fb938044ca091189f25ba7525298e0d58f8d"
+            "hash": "0b3b3b2eed01694a0e6843a7c4c4a1982c6cfe4bec0c1ee7b1bb0c612b37f41c"
         },
         "arm64": {
-            "url": "https://github.com/nicholaswilde/cook-docs/releases/download/v0.10.2/cook-docs_0.10.2_Windows_arm64.zip",
-            "extract_dir": "cook-docs_0.10.2_Windows_arm64",
+            "url": "https://github.com/nicholaswilde/cook-docs/releases/download/v0.10.3/cook-docs_0.10.3_Windows_arm64.zip",
+            "extract_dir": "cook-docs_0.10.3_Windows_arm64",
             "bin": [
                 "cook-docs.exe"
             ],
-            "hash": "9ab274138cb549c22c75f6e402c23a9ee763e440b245ab31cc9848c29082e2c7"
+            "hash": "c500d17b0cf09bd2d1c6f04e9d921b2c28969d685cbf9919385d70b986987368"
         }
     },
     "homepage": "https://nicholaswilde.io/cook-docs",
