@@ -60,7 +60,7 @@ Prefix raw shell commands with `rtk` whenever subcommand exists. `rtk` filters a
 
 ### Exceptions
 
-1. **ctx sandbox**: inside `ctx_execute` / `ctx_batch_execute`, skip `rtk`; only printed output enters context.
+1. **ctx sandbox**: inside `ctx_execute` / `ctx_batch`, skip `rtk`; only printed output enters context.
 2. **Exact output needed**: drop `rtk` when raw bytes matter (`git diff` patch, verbatim file edit).
 3. **No subcommand**: run commands without `rtk` subcommand raw (`mkdir`, `rm`, `jq`, `uv run`).
 4. **Unknown**: check `rtk --help` before assuming subcommand exists.
@@ -68,14 +68,16 @@ Prefix raw shell commands with `rtk` whenever subcommand exists. `rtk` filters a
 
 <!-- context-mode-begin -->
 ## Context-Mode Routing Guidelines
-- **Derive, Do Not Dump**: Do NOT use `ctx_execute_file` or `ctx_execute` to dump whole file or full config. Print only specific value, matches, count, or known line range needed.
-- **Tool Call Surface**: When using MCP wrappers, call `call_mcp_tool` with `ServerName: "context-mode_context-mode"` (or `"context-mode"`) and `ToolName: "ctx_execute"`, `"ctx_execute_file"`, `"ctx_batch_execute"`, `"ctx_fetch_and_index"`, `"ctx_search"`, or `"ctx_index"`.
+
+- **Derive, Do Not Dump**: Do NOT use `ctx_execute` (with or without `file`) to dump whole file or full config. Print only specific value, matches, count, or known line range needed.
+- **Tool Call Surface**: When using MCP wrappers, call `call_mcp_tool` with `ServerName: "context-mode_context-mode"` (or `"context-mode"`) and `ToolName: "ctx_execute"`, `"ctx_batch"`, `"ctx_index"`, `"ctx_search"`, `"ctx_resume"`, `"ctx_stats"`, or `"ctx_doctor"`.
+- **Plugin MCP Server**: Retain plugin MCP server; do not duplicate `context-mode` in `mcp_config.json`.
 - **Mandatory Routing**:
   - For analyze/count/filter/compare/search/parse/transform tasks, write code with `ctx_execute` and print only final answer.
-  - For analyzing/exploring inside file, use `ctx_execute_file`. Use native `read_file` only when editing requires exact bytes or small known range.
-  - Use `ctx_batch_execute` for multi-command repository reconnaissance.
+  - For analyzing/exploring inside file, use `ctx_execute` with `file` param (pass absolute path if MCP CWD differs from repo root). Use native `read_file` only when editing requires exact bytes or small known range.
+  - Use `ctx_batch` for multi-command repository reconnaissance.
   - Use `ctx_execute` for shell commands whose output may exceed short fixed answer.
-  - Use `ctx_fetch_and_index` for web content, then `ctx_search` to query it.
+  - Use `ctx_index` (`url`) for web content, then `ctx_search` to query it.
   - Return only derived answers, concise summaries, selected snippets, or file paths.
 <!-- context-mode-end -->
 
