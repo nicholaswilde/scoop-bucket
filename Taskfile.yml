@@ -29,6 +29,7 @@ tasks:
       - task: audit:relwatch
       - task: audit:qbittorrent-mcp-rs
       - task: audit:pvectl
+      - task: audit:adguardhome-mcp-rs
 
   audit:cook-docs:
     desc: Audit cook-docs manifest
@@ -75,3 +76,8 @@ tasks:
     desc: Audit pvectl manifest
     cmds:
       - jq empty bucket/pvectl.json
+
+  audit:adguardhome-mcp-rs:
+    desc: Audit adguardhome-mcp-rs manifest
+    cmds:
+      - jq empty bucket/adguardhome-mcp-rs.json

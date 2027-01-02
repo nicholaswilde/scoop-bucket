@@ -3,7 +3,12 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from add_manifest import generate_manifest, map_windows_assets
+from add_manifest import (
+    generate_manifest,
+    map_windows_assets,
+    update_llms_full_txt,
+    update_llms_txt,
+)
 from find_manifest import find_manifest
 from update_manifest import update_manifest_data
 
@@ -131,6 +136,108 @@ class TestManifestLogic(unittest.TestCase):
                 "hbctl", bucket_dir=tmpdir, exact=True
             )
             self.assertEqual(match_found, "hbctl")
+
+    def test_update_llms_txt(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = os.path.join(tmpdir, "llms.txt")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(
+                    "# repo\n\n"
+                    "## Available Manifests\n\n"
+                    "- [alpha](https://example.com/alpha): Alpha tool\n"
+                    "- [zeta](https://example.com/zeta): Zeta tool\n\n"
+                    "## Optional\n"
+                )
+            details = {
+                "homepage": "https://example.com/mid",
+                "description": "Mid tool",
+            }
+            update_llms_txt("mid", details, llms_path=path)
+            with open(path, "r", encoding="utf-8") as f:
+                once = f.read()
+            self.assertIn(
+                "- [alpha](https://example.com/alpha): Alpha tool\n"
+                "- [mid](https://example.com/mid): Mid tool\n"
+                "- [zeta](https://example.com/zeta): Zeta tool",
+                once,
+            )
+            # Idempotent on second call
+            update_llms_txt("mid", details, llms_path=path)
+            with open(path, "r", encoding="utf-8") as f:
+                twice = f.read()
+            self.assertEqual(once, twice)
+
+    def test_update_llms_full_txt(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = os.path.join(tmpdir, "llms-full.txt")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(
+                    "# repo\n\n"
+                    "## Manifests Overview\n\n"
+                    "| Manifest | Description | Architectures | Upstream Repository |\n"
+                    "|---|---|---|---|\n"
+                    "| `alpha` | Alpha tool | Windows 64-bit | [org/alpha](https://github.com/org/alpha) |\n"
+                    "| `zeta` | Zeta tool | Windows 64-bit | [org/zeta](https://github.com/org/zeta) |\n\n"
+                    "---\n\n"
+                    "## Detailed Manifest Specifications\n\n"
+                    "### alpha\n\n"
+                    "- **Homepage**: https://example.com/alpha\n"
+                    "- **License**: Apache-2.0\n"
+                    "- **Description**: Alpha tool\n"
+                    "- **Executable**: `alpha.exe`\n"
+                    "- **Supported Architectures**: 64-bit Windows (`64bit`)\n\n"
+                    "### zeta\n\n"
+                    "- **Homepage**: https://example.com/zeta\n"
+                    "- **License**: Apache-2.0\n"
+                    "- **Description**: Zeta tool\n"
+                    "- **Executable**: `zeta.exe`\n"
+                    "- **Supported Architectures**: 64-bit Windows (`64bit`)\n\n"
+                    "---\n\n"
+                    "## Development and Maintenance\n"
+                )
+            details = {
+                "homepage": "https://example.com/mid",
+                "license": "MIT",
+                "description": "Mid tool",
+            }
+            mapped = {"64bit": {}, "32bit": {}}
+            update_llms_full_txt(
+                "mid",
+                details,
+                "org/mid",
+                mapped,
+                llms_full_path=path,
+            )
+            with open(path, "r", encoding="utf-8") as f:
+                once = f.read()
+            self.assertIn(
+                "| `alpha` | Alpha tool | Windows 64-bit | [org/alpha](https://github.com/org/alpha) |\n"
+                "| `mid` | Mid tool | Windows 64-bit, 32-bit | [org/mid](https://github.com/org/mid) |\n"
+                "| `zeta` | Zeta tool | Windows 64-bit | [org/zeta](https://github.com/org/zeta) |",
+                once,
+            )
+            self.assertIn(
+                "### mid\n\n"
+                "- **Homepage**: https://example.com/mid\n"
+                "- **License**: MIT\n"
+                "- **Description**: Mid tool\n"
+                "- **Executable**: `mid.exe`\n"
+                "- **Supported Architectures**: 64-bit Windows (`64bit`), 32-bit Windows (`32bit`)",
+                once,
+            )
+            self.assertLess(once.index("### alpha"), once.index("### mid"))
+            self.assertLess(once.index("### mid"), once.index("### zeta"))
+            # Idempotent on second call
+            update_llms_full_txt(
+                "mid",
+                details,
+                "org/mid",
+                mapped,
+                llms_full_path=path,
+            )
+            with open(path, "r", encoding="utf-8") as f:
+                twice = f.read()
+            self.assertEqual(once, twice)
 
 
 if __name__ == "__main__":

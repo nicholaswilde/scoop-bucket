@@ -169,6 +169,128 @@ def update_readme(manifest_name, description, readme_path="README.md"):
             f.write(content)
 
 
+def update_llms_txt(manifest_name, details, llms_path="llms.txt"):
+    if not os.path.isfile(llms_path):
+        return
+
+    with open(llms_path, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    if f"[{manifest_name}](" in content:
+        return
+
+    homepage = details.get("homepage", "")
+    description = details.get("description") or "A tool for Windows"
+    entry = f"- [{manifest_name}]({homepage}): {description}"
+
+    pattern = r"(## Available Manifests\n\n)([\s\S]*?)(\n\n## )"
+    match = re.search(pattern, content)
+    if match:
+        existing_list = match.group(2).strip().split("\n")
+        existing_list.append(entry)
+        existing_list.sort()
+        new_section = (
+            match.group(1) + "\n".join(existing_list) + match.group(3)
+        )
+        content = (
+            content[: match.start()] + new_section + content[match.end() :]
+        )
+        with open(llms_path, "w", encoding="utf-8") as f:
+            f.write(content)
+
+
+def update_llms_full_txt(
+    manifest_name,
+    details,
+    repo,
+    mapped_assets,
+    bin_name=None,
+    llms_full_path="llms-full.txt",
+):
+    if not os.path.isfile(llms_full_path):
+        return
+
+    with open(llms_full_path, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    homepage = details.get("homepage", "")
+    license_id = details.get("license", "Apache-2.0")
+    description = details.get("description") or "A tool for Windows"
+    binary = bin_name or f"{manifest_name}.exe"
+
+    arch_table_labels = {"64bit": "64-bit", "32bit": "32-bit", "arm64": "ARM64"}
+    arch_spec_labels = {
+        "64bit": "64-bit Windows (`64bit`)",
+        "32bit": "32-bit Windows (`32bit`)",
+        "arm64": "ARM64 Windows (`arm64`)",
+    }
+    archs = list(mapped_assets.keys())
+    arch_table = (
+        "Windows " + ", ".join(arch_table_labels.get(a, a) for a in archs)
+        if archs
+        else "Windows"
+    )
+    arch_spec = ", ".join(arch_spec_labels.get(a, a) for a in archs)
+
+    changed = False
+
+    if f"| `{manifest_name}` |" not in content:
+        table_pattern = (
+            r"(## Manifests Overview\n\n"
+            r"\| Manifest \| Description \| Architectures \| Upstream Repository \|\n"
+            r"\|---\|---\|---\|---\|\n)"
+            r"([\s\S]*?)(\n\n(?:---|## ))"
+        )
+        match = re.search(table_pattern, content)
+        if match:
+            rows = match.group(2).strip().split("\n")
+            table_desc = description.replace("|", "\\|")
+            rows.append(
+                f"| `{manifest_name}` | {table_desc} | {arch_table} | [{repo}](https://github.com/{repo}) |"
+            )
+            rows.sort()
+            new_section = (
+                match.group(1) + "\n".join(rows) + match.group(3)
+            )
+            content = (
+                content[: match.start()]
+                + new_section
+                + content[match.end() :]
+            )
+            changed = True
+
+    if f"### {manifest_name}\n" not in content:
+        spec_pattern = (
+            r"(## Detailed Manifest Specifications\n\n)"
+            r"([\s\S]*?)(\n\n(?:---|## ))"
+        )
+        match = re.search(spec_pattern, content)
+        if match:
+            blocks = re.split(r"\n\n(?=### )", match.group(2).strip())
+            blocks.append(
+                f"### {manifest_name}\n\n"
+                f"- **Homepage**: {homepage}\n"
+                f"- **License**: {license_id}\n"
+                f"- **Description**: {description}\n"
+                f"- **Executable**: `{binary}`\n"
+                f"- **Supported Architectures**: {arch_spec}"
+            )
+            blocks.sort()
+            new_section = (
+                match.group(1) + "\n\n".join(blocks) + match.group(3)
+            )
+            content = (
+                content[: match.start()]
+                + new_section
+                + content[match.end() :]
+            )
+            changed = True
+
+    if changed:
+        with open(llms_full_path, "w", encoding="utf-8") as f:
+            f.write(content)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Add a new Scoop manifest")
     parser.add_argument("manifest_name", help="Name of the manifest to create")
@@ -238,7 +360,7 @@ def main():
         if args.dry_run:
             print(f"--- DRY RUN: Proposed Manifest {manifest_path} ---")
             print(manifest_json)
-            print("--- DRY RUN: Taskfile and README updates previewed ---")
+            print("--- DRY RUN: Taskfile, README, llms.txt, and llms-full.txt updates previewed ---")
         else:
             os.makedirs("bucket", exist_ok=True)
             with open(manifest_path, "w", encoding="utf-8") as f:
@@ -253,6 +375,18 @@ def main():
                 details.get("description", "A tool for Windows"),
             )
             print("Successfully updated README.md")
+
+            update_llms_txt(args.manifest_name, details)
+            print("Successfully updated llms.txt")
+
+            update_llms_full_txt(
+                args.manifest_name,
+                details,
+                repo,
+                mapped_assets,
+                bin_name=args.bin,
+            )
+            print("Successfully updated llms-full.txt")
 
     except Exception as e:
         print(f"Error creating manifest: {e}")

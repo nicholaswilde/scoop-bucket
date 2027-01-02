@@ -49,11 +49,29 @@ scoop update <appname>
 
 | Manifest | Description | Architectures | Upstream Repository |
 |---|---|---|---|
-| `cook-docs` | A tool for automatically generating markdown documentation for cooklang recipes | Windows 64-bit | [nicholaswilde/cook-docs](https://github.com/nicholaswilde/cook-docs) |
+| `adguardhome-mcp-rs` | 🛡️ A Rust implementation of an AdGuard Home MCP (Model Context Protocol) server 🤖 | Windows 64-bit, 32-bit | [nicholaswilde/adguardhome-mcp-rs](https://github.com/nicholaswilde/adguardhome-mcp-rs) |
+| `cook-docs` | A tool for automatically generating markdown documentation for cooklang recipes | Windows 64-bit, ARM64 | [nicholaswilde/cook-docs](https://github.com/nicholaswilde/cook-docs) |
+| `enstow` | 📦 Secret-aware dotfile manager combining stow symlinking with sops and age decryption in Rust 🦀 | Windows 64-bit, 32-bit | [nicholaswilde/enstow](https://github.com/nicholaswilde/enstow) |
+| `hbctl` | Fast, agent-friendly Rust CLI for remote Homebox v0.26+ instances | Windows 64-bit, 32-bit | [nicholaswilde/hbctl](https://github.com/nicholaswilde/hbctl) |
+| `hbx` | Fast, agent-friendly Rust CLI for remote Homebox v0.26+ instances | Windows 64-bit, 32-bit | [nicholaswilde/hbx](https://github.com/nicholaswilde/hbx) |
+| `mdfm` | 📄 jq for Markdown frontmatter: query, mutate, delete, and validate YAML and TOML frontmatter without modifying the Markdown body 🔧 | Windows 64-bit, 32-bit | [nicholaswilde/mdfm](https://github.com/nicholaswilde/mdfm) |
+| `proxmox-mcp-rs` | 🦀 A rust implementation of a proxmox MCP server. 🤖 | Windows 64-bit, 32-bit | [nicholaswilde/proxmox-mcp-rs](https://github.com/nicholaswilde/proxmox-mcp-rs) |
+| `pvectl` | A fast, agent-friendly Rust CLI for Proxmox VE | Windows 64-bit, 32-bit | [nicholaswilde/pvectl](https://github.com/nicholaswilde/pvectl) |
+| `qbittorrent-mcp-rs` | 🧲 A qBittorrent MCP server written in Rust 🤖 | Windows 64-bit, 32-bit | [nicholaswilde/qbittorrent-mcp-rs](https://github.com/nicholaswilde/qbittorrent-mcp-rs) |
+| `relwatch` | 🔭 Declarative, concurrent Rust CLI for tracking installed vs upstream release versions 📦 | Windows 64-bit, 32-bit | [nicholaswilde/relwatch](https://github.com/nicholaswilde/relwatch) |
+| `tfa` | 🔐 Fast, lightweight, and secure command-line Two-Factor Authentication (2FA/TOTP/HOTP) generator and manager in Rust 🦀 | Windows 64-bit, 32-bit | [nicholaswilde/tfa](https://github.com/nicholaswilde/tfa) |
 
 ---
 
 ## Detailed Manifest Specifications
+
+### adguardhome-mcp-rs
+
+- **Homepage**: https://github.com/nicholaswilde/adguardhome-mcp-rs
+- **License**: Apache-2.0
+- **Description**: 🛡️ A Rust implementation of an AdGuard Home MCP (Model Context Protocol) server 🤖
+- **Executable**: `adguardhome-mcp-rs.exe`
+- **Supported Architectures**: 64-bit Windows (`64bit`), 32-bit Windows (`32bit`)
 
 ### cook-docs
 
@@ -61,7 +79,79 @@ scoop update <appname>
 - **License**: Apache-2.0
 - **Description**: A tool for automatically generating markdown documentation for cooklang recipes
 - **Executable**: `cook-docs.exe`
-- **Supported Architecture**: 64-bit Windows (`Windows_x86_64`)
+- **Supported Architectures**: 64-bit Windows (`64bit`), ARM64 Windows (`arm64`)
+
+### enstow
+
+- **Homepage**: https://github.com/nicholaswilde/enstow
+- **License**: Apache-2.0
+- **Description**: 📦 Secret-aware dotfile manager combining stow symlinking with sops and age decryption in Rust 🦀
+- **Executable**: `enstow.exe`
+- **Supported Architectures**: 64-bit Windows (`64bit`), 32-bit Windows (`32bit`)
+
+### hbctl
+
+- **Homepage**: https://github.com/nicholaswilde/hbctl
+- **License**: Apache-2.0
+- **Description**: Fast, agent-friendly Rust CLI for remote Homebox v0.26+ instances
+- **Executable**: `hbctl.exe`
+- **Supported Architectures**: 64-bit Windows (`64bit`), 32-bit Windows (`32bit`)
+
+### hbx
+
+- **Homepage**: https://github.com/nicholaswilde/hbx
+- **License**: Apache-2.0
+- **Description**: Fast, agent-friendly Rust CLI for remote Homebox v0.26+ instances
+- **Executable**: `hbx.exe`
+- **Supported Architectures**: 64-bit Windows (`64bit`), 32-bit Windows (`32bit`)
+
+### mdfm
+
+- **Homepage**: https://nicholaswilde.io/mdfm
+- **License**: Apache-2.0
+- **Description**: 📄 jq for Markdown frontmatter: query, mutate, delete, and validate YAML and TOML frontmatter without modifying the Markdown body 🔧
+- **Executable**: `mdfm.exe`
+- **Supported Architectures**: 64-bit Windows (`64bit`), 32-bit Windows (`32bit`)
+
+### proxmox-mcp-rs
+
+- **Homepage**: https://github.com/nicholaswilde/proxmox-mcp-rs
+- **License**: Apache-2.0
+- **Description**: 🦀 A rust implementation of a proxmox MCP server. 🤖
+- **Executable**: `proxmox-mcp-rs.exe`
+- **Supported Architectures**: 64-bit Windows (`64bit`), 32-bit Windows (`32bit`)
+
+### pvectl
+
+- **Homepage**: http://nicholaswilde.io/pvectl/
+- **License**: Apache-2.0
+- **Description**: A fast, agent-friendly Rust CLI for Proxmox VE
+- **Executable**: `pvectl.exe`
+- **Supported Architectures**: 64-bit Windows (`64bit`), 32-bit Windows (`32bit`)
+
+### qbittorrent-mcp-rs
+
+- **Homepage**: https://github.com/nicholaswilde/qbittorrent-mcp-rs
+- **License**: Apache-2.0
+- **Description**: 🧲 A qBittorrent MCP server written in Rust 🤖
+- **Executable**: `qbittorrent-mcp-rs.exe`
+- **Supported Architectures**: 64-bit Windows (`64bit`), 32-bit Windows (`32bit`)
+
+### relwatch
+
+- **Homepage**: https://nicholaswilde.io/relwatch/
+- **License**: Apache-2.0
+- **Description**: 🔭 Declarative, concurrent Rust CLI for tracking installed vs upstream release versions 📦
+- **Executable**: `relwatch.exe`
+- **Supported Architectures**: 64-bit Windows (`64bit`), 32-bit Windows (`32bit`)
+
+### tfa
+
+- **Homepage**: https://github.com/nicholaswilde/tfa
+- **License**: Apache-2.0
+- **Description**: 🔐 Fast, lightweight, and secure command-line Two-Factor Authentication (2FA/TOTP/HOTP) generator and manager in Rust 🦀
+- **Executable**: `tfa.exe`
+- **Supported Architectures**: 64-bit Windows (`64bit`), 32-bit Windows (`32bit`)
 
 ---
 

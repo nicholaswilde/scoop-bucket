@@ -24,6 +24,7 @@ scoop install <appname>
 
 ## 📦 Available Manifests
 
+- `adguardhome-mcp-rs`: 🛡️ A Rust implementation of an AdGuard Home MCP (Model Context Protocol) server 🤖
 - `cook-docs`: A tool for automatically generating markdown documentation for cooklang recipes.
 - `enstow`: 📦 Secret-aware dotfile manager combining stow symlinking with sops and age decryption in Rust 🦀
 - `mdfm`: 📄 jq for Markdown frontmatter: query, mutate, delete, and validate YAML and TOML frontmatter without modifying the Markdown body 🔧
